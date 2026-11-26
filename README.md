@@ -1,4 +1,4 @@
-# vod-platform-api
+# vod-platform-backend
 
 A video-on-demand (VOD) streaming backend: content catalog, regional licensing windows, and an asynchronous video processing pipeline.
 
@@ -21,30 +21,35 @@ A video-on-demand (VOD) streaming backend: content catalog, regional licensing w
 
 ## Design decisions
 
-Architecture decisions are recorded as ADRs in [`docs/adr/`](docs/adr/), each covering the context, options considered, and tradeoffs.
+Architecture decisions are recorded as ADRs in [`docs/adr/`](docs/adr/), each covering the context, options considered, and tradeoffs. The catalog data model is drawn in [`docs/er-diagram.md`](docs/er-diagram.md).
 
 ## Running locally
 
 **Prerequisites:** Node.js, pnpm, Docker
 
-1. Start Postgres and Redis:
+1. Create a `.env` file from the example and fill in the values. Docker Compose requires `POSTGRES_PASSWORD`, and Prisma reads `DATABASE_URL`:
+
+   ```bash
+   cp .env.example .env
+   ```
+
+2. Start Postgres and Redis:
 
    ```bash
    docker compose up -d
    ```
 
-2. Install dependencies:
+3. Install dependencies:
 
    ```bash
    pnpm install
    ```
 
-3. Create a `.env` file with your database and Redis connection settings (`DATABASE_URL` for Prisma).
-
-4. Apply database migrations:
+4. Apply database migrations and generate the Prisma client (Prisma 7 no longer generates it during `migrate dev`):
 
    ```bash
    pnpm prisma migrate dev
+   pnpm prisma generate
    ```
 
 5. Start the API in watch mode:

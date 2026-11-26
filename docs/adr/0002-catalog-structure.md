@@ -4,13 +4,13 @@
 - Date: 2026-11-14
 
 ## Context
-Movies and series share most fields (name, synopsis, artwork, genres, cast) but each has fields only it uses (runtime for movies: ongoing/ended status for series).
+Movies and series share most fields (name, synopsis, artwork, genres, cast) but each has fields only it uses (runtime for movies; ongoing/ended status for series).
 
 Many other things need to point at "a title" in general: genres, cast, search, watchlists.
 
 Seasons must only ever belong to series.
 
-My priority is that the database itself should prevent invalid shapes wherever practical.
+Our priority is that the database itself should prevent invalid shapes wherever practical.
 
 ## Options considered
 A: Single table with kind (single-table inheritance). Everything in one place but type-specific fields must be nullable and seasons could attach to movies.
@@ -28,7 +28,7 @@ We rejected B because every relation to "a title" would need two foreign keys an
 The guarantees below were verified in [subtype-integrity.sql](../experiments/subtype-integrity.sql).
 
 Positive:
-- The database rejects a series row for a movie a season for a movie both detail rows for one title and changing a title's kind while its detail row exists.
+- The database rejects a series row for a movie, a season for a movie, both detail rows for one title, and changing a title's kind while its detail row exists.
 - Relations to "a title" (genres, cast, watchlists) need only one foreign key.
 
 Negative:

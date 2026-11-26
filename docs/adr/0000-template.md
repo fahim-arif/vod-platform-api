@@ -1,6 +1,6 @@
 # NNNN. Title
 
-- Status: Accepted
+- Status: Proposed
 - Date: YYYY-MM-DD
 
 ## Context
@@ -10,3 +10,5 @@
 ## Decision
 
 ## Consequences
+
+Revisit if:

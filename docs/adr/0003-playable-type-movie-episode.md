@@ -7,7 +7,7 @@
 
 Assets, watch progress and availability windows must point at "something playable." That can be a movie or an episode and those live in different tables (movie_details and episode).
 
-A foreign key can only reference one table, so pointing at "a movie or an episode" is a polymorphic association. I want to avoid it.
+A foreign key can only reference one table, so pointing at "a movie or an episode" is a polymorphic association, which we want to avoid.
 
 ## Options considered
 

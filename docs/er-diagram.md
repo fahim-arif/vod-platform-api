@@ -4,11 +4,9 @@ Entity-relationship diagram for the catalog. Design decisions are recorded in [d
 This diagram shows the design; the authoritative schema is `prisma/schema.prisma`.
 Renders automatically on GitHub. To edit with a live preview, use mermaid.live or VS Code with the Markdown Preview Mermaid Support extension.
 
-
-Entity-relationship diagram for the catalog. Design decisions are recorded in [docs/adr](adr/).
-
 ```mermaid
 erDiagram
+
     %% Relationships: replace each ?? with a cardinality symbol (||, o|, o{, |{)
     %% TITLE ??--?? MOVIE_DETAILS : "has"
     %% TITLE ??--?? SERIES_DETAILS : "has"
@@ -46,5 +44,3 @@ erDiagram
 ```
 
 ## Notes
-
--

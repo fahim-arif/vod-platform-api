@@ -9,13 +9,13 @@ Every show is stored as series -> seasons -> episodes. But miniseries have no se
 
 ## Options considered
 
-- Episodes attach directly to the series when there's no season. Honest to the data but episodes have two possible kinds of parent, so every query must handle both paths and the database must enforce "exactly one parent."
+A: Episodes attach directly to the series when there's no season. Honest to the data but episodes have two possible kinds of parent, so every query must handle both paths and the database must enforce "exactly one parent."
 
-- Every series always has at least one season. Every episode has exactly one parent, at the cost of a synthetic season for miniseries.
+B: Every series always has at least one season. Every episode has exactly one parent, at the cost of a synthetic season for miniseries.
 
 ## Decision
 
-We are choosing option 2. Every series has at least one season. A miniseries gets a single Season 1 and specials go in Season 0. Season numbers are unique within a series, enforced by UNIQUE (series_id, season_number).
+We are choosing option B. Every series has at least one season. A miniseries gets a single Season 1 and specials go in Season 0. Season numbers are unique within a series, enforced by UNIQUE (series_id, season_number).
 
 ## Consequences
 
