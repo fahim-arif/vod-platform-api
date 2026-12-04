@@ -13,3 +13,35 @@ generator client {
 datasource db {
   provider = "postgresql"
 }
+
+// One status enum shared by title, season and episode (ADR 0005)
+enum PublishStatus {
+  DRAFT
+  PUBLISHED
+  UNPUBLISHED
+
+  @@map("publish_status")
+}
+
+enum TitleKind {
+  MOVIE
+  SERIES
+
+  @@map("title_kind")
+}
+
+model Title {
+  // Internal id for joins and FKs; never returned by the API (ADR 0001)
+  id        BigInt        @id @default(autoincrement())
+  // Public id; uuidv7() is native from Postgres 18 (ADR 0001)
+  publicId  String        @unique @default(dbgenerated("uuidv7()")) @map("public_id") @db.Uuid
+  kind      TitleKind
+  status    PublishStatus @default(DRAFT)
+  name      String
+  createdAt DateTime      @default(now()) @map("created_at") @db.Timestamptz
+  updatedAt DateTime      @updatedAt @map("updated_at") @db.Timestamptz
+
+  // Target of the composite (id, kind) FKs from detail tables (ADR 0002)
+  @@unique([id, kind])
+  @@map("title")
+}

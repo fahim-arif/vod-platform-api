@@ -3,16 +3,13 @@ import { Injectable, NotImplementedException } from '@nestjs/common';
 import { CreateTitleDto } from './dto/create-title.dto';
 import { UpdateTitleDto } from './dto/update-title.dto';
 
+import type { Title } from '../generated/prisma/client';
+
 /**
- * Placeholder for the Prisma Title model until the schema exists.
- * `id` is internal (ADR 0001) and must never reach a response;
- * controllers map through TitleResponseDto.
+ * The Prisma Title model. `id` is internal (ADR 0001) and must never reach
+ * a response. Controllers map through TitleResponseDto.
  */
-export interface Title {
-  id: bigint;
-  publicId: string;
-  name: string;
-}
+export type { Title };
 
 @Injectable()
 export class TitlesService {
