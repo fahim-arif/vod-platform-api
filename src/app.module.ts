@@ -1,7 +1,6 @@
 import { Module } from '@nestjs/common';
 import { ConfigModule } from '@nestjs/config';
-import { AppController } from './app.controller';
-import { AppService } from './app.service';
+import { HealthModule } from './health/health.module';
 import { PrismaModule } from './prisma/prisma.module';
 import { TitlesModule } from './titles/titles.module';
 
@@ -10,9 +9,8 @@ import { TitlesModule } from './titles/titles.module';
     // Loads the root .env into process.env before other modules are created
     ConfigModule.forRoot({ isGlobal: true }),
     PrismaModule,
+    HealthModule,
     TitlesModule,
   ],
-  controllers: [AppController],
-  providers: [AppService],
 })
 export class AppModule {}
