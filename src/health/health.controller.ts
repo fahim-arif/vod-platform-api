@@ -26,7 +26,7 @@ export class HealthController {
     try {
       await this.prisma.$queryRaw`SELECT 1`;
     } catch (error) {
-      // Log the cause here; the response must not expose connection details
+      // Log the cause here and the response must not expose connection details
       this.logger.error('Database health check failed', error);
       throw new ServiceUnavailableException({
         status: 'error',

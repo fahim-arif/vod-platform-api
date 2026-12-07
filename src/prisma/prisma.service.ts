@@ -23,7 +23,14 @@ export class PrismaService
     if (!connectionString) {
       throw new Error('DATABASE_URL is not set');
     }
-    super({ adapter: new PrismaPg({ connectionString }) });
+    // pg waits forever for a connection by default (Prisma 6 used 5s). Without
+    // a limit, startup and /health hang instead of failing on a dead database
+    super({
+      adapter: new PrismaPg({
+        connectionString,
+        connectionTimeoutMillis: 5_000,
+      }),
+    });
   }
 
   // With a driver adapter, $connect() opens nothing, so run a real query
